@@ -36,7 +36,8 @@ def main():
             print("Tasks:")
             for index, task in enumerate(tasks):
                 status = "Completed" if task.get("completed") else "Pending"
-                print(f"{index}. {task.get('title', 'Untitled')} [{status}]")
+                display_index = index + 1
+                print(f"{display_index}. {task.get('title', 'Untitled')} [{status}]")
 
             index = input("Enter the index of the task to mark as complete: ").strip()
             try:
@@ -48,7 +49,10 @@ def main():
             view_pending_tasks()
 
         elif choice == "4":
-            calculate_progress()
+            total = len(tasks)
+            completed = sum(1 for task in tasks if task.get("completed"))
+            progress = (completed / total * 100) if total > 0 else 0.0
+            print(f"Progress: {progress}% ({completed}/{total} tasks completed)")
 
         elif choice == "5":
             print("Exiting the program...")

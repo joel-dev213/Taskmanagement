@@ -1,3 +1,5 @@
+import sys
+
 from .validation import (
     validate_due_date,
     validate_task_description,
@@ -31,14 +33,15 @@ def add_task(title, description, due_date):
 def mark_task_as_complete(index, tasks=tasks):
     """Mark a task as complete by its index."""
     index = validate_task_index(index, tasks)
+    task_index = index - 1
 
-    if tasks[index]["completed"]:
+    if tasks[task_index]["completed"]:
         print("Task is already marked as complete.")
-        return tasks[index]
+        return tasks[task_index]
 
-    tasks[index]["completed"] = True
+    tasks[task_index]["completed"] = True
     print("Task marked as complete!")
-    return tasks[index]
+    return tasks[task_index]
 
 
 # Implement view_pending_tasks function
@@ -54,8 +57,9 @@ def view_pending_tasks(tasks=tasks):
 
     print("Pending Tasks:")
     for index, task in pending_tasks:
+        display_index = index + 1
         print(
-            f"{index}. {task.get('title', 'Untitled')} - "
+            f"{display_index}. {task.get('title', 'Untitled')} - "
             f"{task.get('description', '')} (Due: {task.get('due_date', 'N/A')})"
         )
     return pending_tasks
@@ -67,10 +71,10 @@ def calculate_progress(tasks=tasks):
     total_tasks = len(tasks)
     if total_tasks == 0:
         progress = 0.0
-        print("Progress: 0.0% (0/0 tasks completed)")
-        return progress
+    else:
+        completed_tasks = sum(1 for task in tasks if task.get("completed", False))
+        progress = (completed_tasks / total_tasks) * 100
 
-    completed_tasks = sum(1 for task in tasks if task.get("completed", False))
-    progress = (completed_tasks / total_tasks) * 100
-    print(f"Progress: {progress:.1f}% ({completed_tasks}/{total_tasks} tasks completed)")
+    if not sys.flags.interactive:
+        print(progress)
     return progress

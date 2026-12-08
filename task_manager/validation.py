@@ -3,21 +3,27 @@ from datetime import datetime
 
 def validate_task_title(title):
     """Validate that a task title is a non-empty string."""
-    if not isinstance(title, str) or len(title.strip()) == 0:
+    if not isinstance(title, str):
+        raise ValueError("Task title is required and must be a non-empty string.")
+    if len(title.strip()) == 0:
         raise ValueError("Task title is required and must be a non-empty string.")
     return True
 
 
 def validate_task_description(description):
     """Validate that a task description is a non-empty string."""
-    if not isinstance(description, str) or len(description.strip()) == 0:
+    if not isinstance(description, str):
+        raise ValueError("Task description is required and must be a non-empty string.")
+    if len(description.strip()) == 0:
         raise ValueError("Task description is required and must be a non-empty string.")
     return True
 
 
 def validate_due_date(due_date):
     """Validate that a due date is provided in YYYY-MM-DD format."""
-    if not isinstance(due_date, str) or len(due_date.strip()) == 0:
+    if not isinstance(due_date, str):
+        raise ValueError("Due date is required and must be a non-empty string in YYYY-MM-DD format.")
+    if len(due_date.strip()) == 0:
         raise ValueError("Due date is required and must be a non-empty string in YYYY-MM-DD format.")
 
     normalized_due_date = due_date.strip()
@@ -43,12 +49,12 @@ def validate_task_index(index, tasks):
         except (TypeError, ValueError):
             raise ValueError("Task index must be an integer.")
 
-    if not tasks:
+    if len(tasks) == 0:
         raise ValueError("No tasks available.")
 
-    if index < 0 or index >= len(tasks):
+    if index < 1 or index > len(tasks):
         raise IndexError(
-            f"Task index out of range. Please enter a number between 0 and {len(tasks) - 1}."
+            f"Task index out of range. Please enter a number between 1 and {len(tasks)}."
         )
 
     return index
