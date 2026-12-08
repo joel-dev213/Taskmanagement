@@ -16,6 +16,8 @@ def validate_task_description(description):
         raise ValueError("Task description is required and must be a non-empty string.")
     if len(description.strip()) == 0:
         raise ValueError("Task description is required and must be a non-empty string.")
+    if len(description) > 500:
+        raise ValueError("Task description must be 500 characters or fewer.")
     return True
 
 
